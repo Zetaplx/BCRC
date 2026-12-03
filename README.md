@@ -2,6 +2,10 @@
 Welcome to the Bitcraft Remote Compendium (or the BCRC), a tool designed to be your right hand as you explore the world of Starfell with your friends.
 Our goal is to provide remote access to a complete compendium of knowledge, like what you can find in game and more. While we are still very early in development, we have big plans to develope a number of tools to help you on your journey.
 
+## Fourth Landing
+
+[Open the brick supply calculator](https://zetaplx.github.io/BCRC/). Compare T2–T4 brick donations, mining and clay rates, and kiln time. The calculator’s recipe cards share the same compendium catalog as its estimates.
+
 ## Planned Features
 ### Compendium Import
 Everything you can find in the in game compendium as well as additional information otherwise unlisted. Figure out what it takes to craft that legendary axe and you odds of success. Find exactly where those T4 berries are hiding from you. 

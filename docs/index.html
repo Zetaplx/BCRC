@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Compare brick supply, mining effort, masonry, and kiln time for BitCraft settlements.">
+  <title>Fourth Landing · Brick Supply Calculator</title>
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="shell header-inner">
+      <a class="brand" href="#top">Bitcraft Remote Compendium</a>
+      <nav aria-label="Sections"><a href="#calculator">Calculator</a><a href="#compendium">Compendium</a></nav>
+    </div>
+  </header>
+  <main class="shell" id="top">
+    <section class="hero" aria-labelledby="title">
+      <p class="kicker">Fourth Landing</p>
+      <h1 id="title">Brick supply calculator</h1>
+      <p>Compare what you’ll mine, craft, fire, and haul for a T5 Township and its Destination Waystone.</p>
+    </section>
+
+    <div class="layout" id="calculator">
+      <form id="inputs" class="panel" aria-label="Supply and production settings">
+        <h2>Supply plan</h2>
+        <label>Gross target<select name="goal" id="goal">
+          <option value="20260">T5 Township</option>
+          <option value="40260">T5 + Destination Waystone</option>
+          <option value="custom">Custom target</option>
+        </select></label>
+        <label id="custom-goal" hidden>Custom supply points<input name="custom" type="number" min="0" step="1" value="20260"></label>
+        <div class="field-row">
+          <label>Starting points<input name="credit" type="number" min="0" step="1" value="5000"></label>
+          <label>Reserve days<input name="days" type="number" min="0" step="1" value="0"></label>
+        </div>
+        <label>Upkeep points / hour<input name="upkeep" type="number" min="0" step="0.01" value="15.76" aria-describedby="upkeep-help"></label>
+        <p class="hint" id="upkeep-help">Default from Tidehaven. Use Fourth Landing’s rate once you know it.</p>
+        <h2>Production</h2>
+        <label>Kiln slots you can use<input name="slots" type="number" min="1" step="1" value="20"></label>
+        <label class="check"><input name="mortar" type="checkbox"> Use Ancient Mortar for double output</label>
+        <details open>
+          <summary>Mining and crafting rates</summary>
+          <p class="hint">Set your route’s rates to estimate active time. The starting yield of 12 pebbles per chunk is a planning estimate.</p>
+          <label>Mining station effort / min<input name="crush" type="number" min="0.01" step="any" placeholder="Enter your rate"></label>
+          <label>Masonry effort / min<input name="masonry" type="number" min="0.01" step="any" placeholder="Enter your rate"></label>
+          <div id="tier-rates"></div>
+        </details>
+      </form>
+
+      <section class="comparison" aria-labelledby="comparison-title">
+        <div class="result-heading">
+          <div><h2 id="comparison-title">Tier comparison</h2><p class="hint">Standard slab donations</p></div>
+          <div class="target"><output id="target" for="goal" aria-live="polite">15,260</output><span>points to supply</span></div>
+        </div>
+        <p id="input-error" class="error" role="status" hidden></p>
+        <div id="results" class="cards"></div>
+        <p class="hint methods">Firing assumes full parallel batches and immediate reloads. Active totals cover stone mining, clay gathering, chunk crushing, and masonry. Logs, planks, ash sourcing, and final hauling are listed as materials or cargo.</p>
+      </section>
+    </div>
+
+    <section class="compendium" id="compendium" aria-labelledby="compendium-title">
+      <div class="section-heading"><h2 id="compendium-title">Brick compendium</h2><p>Recipe and donation data used by the calculator.</p></div>
+      <div class="cards" id="recipes"></div>
+      <p class="hint source-line">Sources · <a href="https://github.com/BitCraftToolBox/BitCraft_GameData/blob/cereal/cs/static/building_repairs_desc.json">Donation data</a> · <a href="https://bitjita.com/market/items/2030001">Chunk yield planning reference</a> · <a href="https://brico.app/database/item/1857742253">Rumbagh’s ash trade</a></p>
+    </section>
+    <noscript><p>Enable JavaScript to use the calculator.</p></noscript>
+  </main>
+  <footer class="shell"><a href="https://github.com/Zetaplx/BCRC">Bitcraft Remote Compendium on GitHub</a></footer>
+</body>
+</html>
